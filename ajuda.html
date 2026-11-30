@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ajuda — Drogaria São Carlos</title>
+<meta name="description" content="Atendimento, passo a passo da compra e recursos de acessibilidade.">
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="stylesheet" href="css/estilo.css">
+<script>/* aplica as preferências antes de desenhar a página, para não piscar */
+try{var d=document.documentElement,f=localStorage.getItem("serena:fonte"),c=localStorage.getItem("serena:contraste");
+if(f!==null)d.setAttribute("data-fonte",JSON.parse(f));if(c!==null&&JSON.parse(c))d.setAttribute("data-contraste","alto");}catch(e){}</script>
+</head>
+<body data-pagina="ajuda">
+<a class="pular" href="#conteudo">Pular para o conteúdo principal</a>
+<header class="topo">
+<div class="faixa-topo">
+  <div class="container">
+    <p class="aviso-prototipo"><strong>Protótipo acadêmico.</strong> Nenhum pedido é real e nada é cobrado.</p>
+    <div class="barra-acess" role="toolbar" aria-label="Recursos de acessibilidade">
+      <button type="button" data-acao="diminuir"><span class="icone-a" aria-hidden="true">A−</span> Diminuir texto</button>
+      <button type="button" data-acao="aumentar"><span class="icone-a" aria-hidden="true">A+</span> Aumentar texto</button>
+      <button type="button" data-acao="padrao">Texto padrão</button>
+      <button type="button" data-acao="contraste" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> Alto contraste</button>
+      <button type="button" data-acao="libras"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="18" height="18"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4a1.5 1.5 0 0 1 3 0v7m0-5.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6.5 7-3 0-4.3-1.6-5.8-4.2L3.5 13a1.5 1.5 0 0 1 2.6-1.5L8 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> Libras</button>
+      <p class="nivel-fonte" id="nivel-fonte">Texto: 100%</p>
+    </div>
+  </div>
+</div>
+<div class="cabecalho">
+  <div class="container">
+    <a class="marca" href="index.html">
+      <img src="img/logo.png" alt="" width="48" height="48">
+      <span><span class="marca-nome">Drogaria São Carlos</span><span class="marca-slogan">Remédio de uso contínuo, sem pressa</span></span>
+    </a>
+    <form class="busca" role="search" action="busca.html" method="get">
+      <label for="campo-busca">Buscar remédio pelo nome</label>
+      <input type="search" id="campo-busca" name="q" placeholder="Exemplo: losartana" autocomplete="off">
+      <button class="botao" type="submit">Buscar</button>
+    </form>
+    <nav class="menu-principal" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> Início</a></li>
+        <li>
+          <button type="button" class="botao-submenu" data-submenu aria-expanded="false" aria-controls="submenu-categorias"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg> Categorias <svg class="seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="submenu" id="submenu-categorias" hidden><li><a href="busca.html?categoria=pressao">Pressão alta</a></li><li><a href="busca.html?categoria=diabetes">Diabetes</a></li><li><a href="busca.html?categoria=tireoide">Tireoide</a></li><li><a href="busca.html?categoria=colesterol">Colesterol</a></li><li><a href="busca.html">Todos os remédios</a></li></ul>
+        </li>
+        <li><a href="ajuda.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg> Ajuda</a></li>
+        <li><a href="carrinho.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2.5l2.2 11h10.6l2-8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></svg> Carrinho <span class="contador"><span data-contador>0</span> <span data-contador-rotulo>itens</span></span></a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+</header>
+<main id="conteudo" tabindex="-1">
+  <div class="container">
+<noscript><p class="aviso">Para comprar neste site, ative o JavaScript no seu navegador.</p></noscript>
+
+<section class="destaque" aria-labelledby="titulo-ajuda">
+  <div>
+    <h1 id="titulo-ajuda">Ajuda</h1>
+    
+<div class="leitura" data-leitura role="group" aria-labelledby="leitura-titulo">
+  <p class="leitura-titulo" id="leitura-titulo">Ouvir esta página</p>
+  <button type="button" class="botao-sec botao-pequeno" data-ler="ouvir">Ouvir</button>
+  <button type="button" class="botao-sec botao-pequeno" data-ler="pausar" disabled>Pausar</button>
+  <button type="button" class="botao-sec botao-pequeno" data-ler="parar" disabled>Parar</button>
+  <p class="leitura-status" role="status"></p>
+</div>
+    <p class="intro">Aqui você encontra como falar com um farmacêutico, o passo a passo da compra e os recursos de acessibilidade do site.</p>
+    <nav aria-label="Nesta página">
+      <ul>
+        <li><a href="#fale-conosco">Falar com um farmacêutico</a></li>
+        <li><a href="#como-comprar">Passo a passo da compra</a></li>
+        <li><a href="#acessibilidade">Recursos de acessibilidade</a></li>
+        <li><a href="#perguntas">Perguntas frequentes</a></li>
+      </ul>
+    </nav>
+  </div>
+  <img src="img/cena-farmaceutica.svg" alt="Ilustração: farmacêutica de jaleco branco atrás do balcão da farmácia, com um balão de conversa que diz: Posso ajudar?" width="480" height="360">
+</section>
+
+<section id="fale-conosco" aria-labelledby="h-fale">
+  <h2 id="h-fale">Falar com um farmacêutico</h2>
+  <p>Você escolhe como prefere conversar. Por mensagem ou e-mail, você responde no seu tempo, sem precisar falar ao telefone.</p>
+  <ul>
+    <li><strong>Mensagem de texto (WhatsApp):</strong> (16) 0000-0001, de segunda a sábado, das 8h às 20h.</li>
+    <li><strong>E-mail:</strong> atendimento@drogariasaocarlos.exemplo, com resposta em até 1 dia útil.</li>
+    <li><strong>Telefone:</strong> (16) 0000-0002, de segunda a sábado, das 8h às 20h.</li>
+  </ul>
+  <p class="dica">Contatos fictícios, criados só para este protótipo.</p>
+</section>
+
+<section id="como-comprar" aria-labelledby="h-como">
+  <h2 id="h-como">Passo a passo da compra</h2>
+  <ol>
+    <li>Procure o remédio pelo nome, no campo de busca, ou pelo tratamento, no menu Categorias.</li>
+    <li>Na página do remédio, escolha o tamanho da caixa e quantas caixas quer. Aperte Adicionar ao carrinho.</li>
+    <li>No carrinho, confira os itens e aperte Continuar. A partir daqui, o topo da página mostra em qual das 5 etapas você está.</li>
+    <li>Envie a foto da receita, preencha o endereço, escolha o horário e a forma de pagamento.</li>
+    <li>Na revisão, confira tudo. O pedido só é feito quando você aperta Confirmar pedido.</li>
+  </ol>
+</section>
+
+<section id="acessibilidade" aria-labelledby="h-acess">
+  <h2 id="h-acess">Recursos de acessibilidade</h2>
+  <ul>
+    <li><strong>Tamanho do texto:</strong> use Diminuir texto e Aumentar texto, no alto de todas as páginas. O tamanho escolhido vale para o site inteiro.</li>
+    <li><strong>Alto contraste:</strong> deixa o fundo preto, o texto branco e os botões amarelos.</li>
+    <li><strong>Libras:</strong> use o botão Libras, no alto da página, ou o botão azul do VLibras, no lado direito da tela.</li>
+    <li><strong>Ouvir esta página:</strong> logo abaixo do título de cada página, com botões para pausar e parar.</li>
+    <li><strong>Sem surpresas:</strong> nada se move sozinho, não há som automático nem janela que abre sem você pedir, e nenhuma etapa tem limite de tempo.</li>
+  </ul>
+  <div class="tabela-rolavel" role="region" aria-labelledby="leg-teclado" tabindex="0">
+  <table>
+    <caption id="leg-teclado">Como usar o site pelo teclado</caption>
+    <thead><tr><th scope="col">Tecla</th><th scope="col">O que faz</th></tr></thead>
+    <tbody>
+      <tr><td>Tab</td><td>Vai para o próximo link, botão ou campo.</td></tr>
+      <tr><td>Shift + Tab</td><td>Volta para o item anterior.</td></tr>
+      <tr><td>Enter</td><td>Abre o link ou aperta o botão.</td></tr>
+      <tr><td>Setas</td><td>Trocam a opção marcada nos grupos de opções, mudam de aba e andam pela barra de acessibilidade e pelo menu Categorias.</td></tr>
+      <tr><td>Espaço</td><td>Marca a opção ou liga e desliga o lembrete.</td></tr>
+      <tr><td>Esc</td><td>Fecha o menu Categorias.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="perguntas" aria-labelledby="h-perg">
+  <h2 id="h-perg">Perguntas frequentes</h2>
+  <div class="sanfona"><h3><button type="button" data-sanfona aria-expanded="false" aria-controls="resp-1" id="perg-1"><span>Preciso criar uma conta para comprar?</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div id="resp-1" role="region" aria-labelledby="perg-1" hidden><p>Não. Neste site, você compra sem conta e sem senha. O carrinho e os dados digitados ficam guardados só no seu aparelho.</p></div><h3><button type="button" data-sanfona aria-expanded="false" aria-controls="resp-2" id="perg-2"><span>Posso parar a compra no meio e continuar depois?</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div id="resp-2" role="region" aria-labelledby="perg-2" hidden><p>Pode. O que você já escolheu e preencheu continua guardado neste aparelho. Nenhuma etapa tem limite de tempo.</p></div><h3><button type="button" data-sanfona aria-expanded="false" aria-controls="resp-3" id="perg-3"><span>O preço pode mudar depois que coloco o remédio no carrinho?</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div id="resp-3" role="region" aria-labelledby="perg-3" hidden><p>Não. A entrega custa sempre R$ 7,90 e aparece desde o carrinho. O total mostrado na revisão é exatamente o que você paga.</p></div><h3><button type="button" data-sanfona aria-expanded="false" aria-controls="resp-4" id="perg-4"><span>E se a receita estiver vencida ou difícil de ler?</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div id="resp-4" role="region" aria-labelledby="perg-4" hidden><p>O farmacêutico manda uma mensagem no seu celular explicando o que falta. Nada é cobrado enquanto a receita não for aprovada.</p></div><h3><button type="button" data-sanfona aria-expanded="false" aria-controls="resp-5" id="perg-5"><span>Quem pode receber a entrega?</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></h3><div id="resp-5" role="region" aria-labelledby="perg-5" hidden><p>Qualquer pessoa com 18 anos ou mais que esteja no endereço. Na etapa de entrega, você informa o nome de quem vai receber.</p></div></div>
+</section>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div>
+      <h2>Sobre este protótipo</h2>
+      <p>Redesign acessível feito para a disciplina SCC0580 — Acessibilidade em Sistemas Computacionais (ICMC/USP). Inspirado na análise do site da Drogaria São Paulo, sem vínculo com ela. Marca, preços e contatos são fictícios. O nome Drogaria São Carlos foi criado para este trabalho e não tem relação com farmácias reais de mesmo nome.</p>
+    </div>
+    <div>
+      <h2>Atendimento</h2>
+      <ul>
+        <li><a href="ajuda.html#fale-conosco">Falar com um farmacêutico</a></li>
+        <li><a href="ajuda.html#como-comprar">Como comprar</a></li>
+        <li><a href="ajuda.html#acessibilidade">Recursos de acessibilidade</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Origem das imagens</h2>
+      <p>O logotipo foi gerado por IA (Gemini, do Google) e cedido pela autora. As demais ilustrações são vetoriais e foram geradas por IA (Claude, da Anthropic) para este projeto. Nenhuma imagem reproduz marca ou embalagem real.</p>
+    </div>
+    <p class="credito">Fonte tipográfica: Atkinson Hyperlegible (Braille Institute, licença SIL OFL). Tradução para Libras: VLibras (Governo Federal).</p>
+  </div>
+</footer>
+<div id="anuncio" class="sr-only" role="status" aria-live="polite"></div>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>if (window.VLibras) { new window.VLibras.Widget("https://vlibras.gov.br/app"); }</script>
+<script src="js/dados.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

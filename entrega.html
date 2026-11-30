@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Etapa 3 de 5: Entrega — Drogaria São Carlos</title>
+<meta name="description" content="Dados e endereço de entrega.">
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="stylesheet" href="css/estilo.css">
+<script>/* aplica as preferências antes de desenhar a página, para não piscar */
+try{var d=document.documentElement,f=localStorage.getItem("serena:fonte"),c=localStorage.getItem("serena:contraste");
+if(f!==null)d.setAttribute("data-fonte",JSON.parse(f));if(c!==null&&JSON.parse(c))d.setAttribute("data-contraste","alto");}catch(e){}</script>
+</head>
+<body data-pagina="entrega">
+<a class="pular" href="#conteudo">Pular para o conteúdo principal</a>
+<header class="topo">
+<div class="faixa-topo">
+  <div class="container">
+    <p class="aviso-prototipo"><strong>Protótipo acadêmico.</strong> Nenhum pedido é real e nada é cobrado.</p>
+    <div class="barra-acess" role="toolbar" aria-label="Recursos de acessibilidade">
+      <button type="button" data-acao="diminuir"><span class="icone-a" aria-hidden="true">A−</span> Diminuir texto</button>
+      <button type="button" data-acao="aumentar"><span class="icone-a" aria-hidden="true">A+</span> Aumentar texto</button>
+      <button type="button" data-acao="padrao">Texto padrão</button>
+      <button type="button" data-acao="contraste" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> Alto contraste</button>
+      <button type="button" data-acao="libras"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="18" height="18"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4a1.5 1.5 0 0 1 3 0v7m0-5.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6.5 7-3 0-4.3-1.6-5.8-4.2L3.5 13a1.5 1.5 0 0 1 2.6-1.5L8 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> Libras</button>
+      <p class="nivel-fonte" id="nivel-fonte">Texto: 100%</p>
+    </div>
+  </div>
+</div>
+<div class="cabecalho">
+  <div class="container">
+    <a class="marca" href="index.html">
+      <img src="img/logo.png" alt="" width="48" height="48">
+      <span><span class="marca-nome">Drogaria São Carlos</span><span class="marca-slogan">Remédio de uso contínuo, sem pressa</span></span>
+    </a>
+    <form class="busca" role="search" action="busca.html" method="get">
+      <label for="campo-busca">Buscar remédio pelo nome</label>
+      <input type="search" id="campo-busca" name="q" placeholder="Exemplo: losartana" autocomplete="off">
+      <button class="botao" type="submit">Buscar</button>
+    </form>
+    <nav class="menu-principal" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> Início</a></li>
+        <li>
+          <button type="button" class="botao-submenu" data-submenu aria-expanded="false" aria-controls="submenu-categorias"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg> Categorias <svg class="seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="submenu" id="submenu-categorias" hidden><li><a href="busca.html?categoria=pressao">Pressão alta</a></li><li><a href="busca.html?categoria=diabetes">Diabetes</a></li><li><a href="busca.html?categoria=tireoide">Tireoide</a></li><li><a href="busca.html?categoria=colesterol">Colesterol</a></li><li><a href="busca.html">Todos os remédios</a></li></ul>
+        </li>
+        <li><a href="ajuda.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg> Ajuda</a></li>
+        <li><a href="carrinho.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2.5l2.2 11h10.6l2-8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></svg> Carrinho <span class="contador"><span data-contador>0</span> <span data-contador-rotulo>itens</span></span></a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+</header>
+<main id="conteudo" tabindex="-1">
+  <div class="container">
+<noscript><p class="aviso">Para comprar neste site, ative o JavaScript no seu navegador.</p></noscript>
+
+
+<div class="etapas">
+  <p class="etapas-texto" id="etapas-titulo">Etapa 3 de 5: Entrega</p>
+  <ol aria-labelledby="etapas-titulo"><li class="feita"><span class="rot">Carrinho</span><span class="sr-only">: concluída</span></li><li class="feita"><span class="rot">Receita</span><span class="sr-only">: concluída</span></li><li aria-current="step"><span class="rot">Entrega</span></li><li><span class="rot">Pagamento</span><span class="sr-only">: ainda não feita</span></li><li><span class="rot">Revisão</span><span class="sr-only">: ainda não feita</span></li></ol>
+</div>
+<h1>Para quem e onde entregar</h1>
+
+<div class="leitura" data-leitura role="group" aria-labelledby="leitura-titulo">
+  <p class="leitura-titulo" id="leitura-titulo">Ouvir esta página</p>
+  <button type="button" class="botao-sec botao-pequeno" data-ler="ouvir">Ouvir</button>
+  <button type="button" class="botao-sec botao-pequeno" data-ler="pausar" disabled>Pausar</button>
+  <button type="button" class="botao-sec botao-pequeno" data-ler="parar" disabled>Parar</button>
+  <p class="leitura-status" role="status"></p>
+</div>
+
+<div class="aviso" data-sem-itens hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/></svg>
+  <div class="caixa-corpo">
+    <h2>Seu carrinho está vazio</h2>
+    <p>Para continuar a compra, escolha primeiro um remédio.</p>
+    <p><a class="botao" href="busca.html">Ver todos os remédios</a></p>
+  </div>
+</div>
+<div class="compra" data-conteudo-etapa>
+  <div>
+    <p>Todos os campos são obrigatórios, menos os marcados como opcionais. Se algo estiver errado, avisamos abaixo do campo, depois que você apertar Continuar.</p>
+    <form id="form-entrega" novalidate>
+      <div class="erro-caixa resumo-erros" id="resumo-erros" tabindex="-1" role="group" aria-labelledby="titulo-erros" hidden></div>
+
+      <fieldset>
+        <legend>Quem vai receber</legend>
+        
+<div class="campo">
+  <label for="nome">Nome completo</label>
+  <input type="text" id="nome" name="nome" placeholder="Exemplo: Ana Maria Souza" aria-required="true" aria-describedby="erro-nome" autocomplete="name">
+  <p class="msg-erro" id="erro-nome" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="currentColor"/></svg><span></span></p>
+</div>
+        
+<div class="campo">
+  <label for="cpf">CPF</label><p class="dica" id="dica-cpf">Digite só os números; os pontos e o traço aparecem sozinhos.</p>
+  <input type="text" id="cpf" name="cpf" class="largura-media" placeholder="000.000.000-00" aria-required="true" aria-describedby="dica-cpf erro-cpf" inputmode="numeric" maxlength="14" autocomplete="off">
+  <p class="msg-erro" id="erro-cpf" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="currentColor"/></svg><span></span></p>
+</div>
+        
+<div class="campo">
+  <label for="celular">Celular com DDD</label><p class="dica" id="dica-celular">Mandamos mensagem quando o pedido sair para entrega. Não fazemos ligações.</p>
+  <input type="tel" id="celular" name="celular" class="largura-media" placeholder="(00) 00000-0000" aria-required="true" aria-describedby="dica-celular erro-celular" autocomplete="tel-national" maxlength="15">
+  <p class="msg-erro" id="erro-celular" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="currentColor"/></svg><span></span></p>
+</div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Endereço</legend>
+        <div class="campo">
+          <label for="cep">CEP</label>
+          <p class="dica" id="dica-cep">Digite o CEP e aperte o botão para preencher a rua, o bairro e a cidade.</p>
+          <div class="linha-cep">
+            <input type="text" id="cep" name="cep" placeholder="00000-000" inputmode="numeric" maxlength="9" autocomplete="postal-code" aria-required="true" aria-describedby="dica-cep erro-cep">
+            <button type="button" class="botao-sec" id="buscar-cep">Buscar endereço pelo CEP</button>
+          </div>
+          <p class="status-campo" id="status-cep" role="status"></p>
+          <p class="msg-erro" id="erro-cep" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="currentColor"/></svg><span></span></p>
+        </div>
+        
+<div class="campo">
+  <label for="rua">Rua ou avenida</label>
+  <input type="text" id="rua" name="rua" placeholder="Exemplo: Avenida Trabalhador São-carlense" aria-required="true" aria-describedby="erro-rua" autocomplete="address-line1">
+  <p class="msg-erro" id="erro-rua" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="currentColor"/></svg><span></span></p>
+</div>
+        <div class="linha-campos dois">
+          
+<div class="campo">
+  <label for="numero">Número</label>
+  <input type="text" id="numero" name="numero" placeholder="Exemplo: 400" aria-required="true" aria-describedby="erro-numero" autocomplete="off">
+  <p class="msg-erro" id="erro-numero" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="currentColor"/></svg><span></span></p>
+</div>
+          
+<div class="campo">
+  <label for="complemento">Complemento <span class="opcional">(opcional)</span></label>
+  <input type="text" id="complemento" name="complemento" placeholder="Exemplo: apto 12, bloco B" aria-describedby="erro-complemento" autocomplete="address-line2">
+  <p class="msg-erro" id="erro-complemento" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="currentColor"/></svg><span></span></p>
+</div>
+        </div>
+        
+<div class="campo">
+  <label for="bairro">Bairro</label>
+  <input type="text" id="bairro" name="bairro" placeholder="Exemplo: Centro" aria-required="true" aria-describedby="erro-bairro" autocomplete="address-level3">
+  <p class="msg-erro" id="erro-bairro" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="currentColor"/></svg><span></span></p>
+</div>
+        <div class="linha-campos dois">
+          
+<div class="campo">
+  <label for="cidade">Cidade</label>
+  <input type="text" id="cidade" name="cidade" placeholder="Exemplo: São Carlos" aria-required="true" aria-describedby="erro-cidade" autocomplete="address-level2">
+  <p class="msg-erro" id="erro-cidade" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="currentColor"/></svg><span></span></p>
+</div>
+          <div class="campo">
+            <label for="uf">Estado</label>
+            <select id="uf" name="uf" aria-required="true" aria-describedby="erro-uf" autocomplete="address-level1"><option value="">Escolha o estado</option><option value="AC">AC</option><option value="AL">AL</option><option value="AP">AP</option><option value="AM">AM</option><option value="BA">BA</option><option value="CE">CE</option><option value="DF">DF</option><option value="ES">ES</option><option value="GO">GO</option><option value="MA">MA</option><option value="MT">MT</option><option value="MS">MS</option><option value="MG">MG</option><option value="PA">PA</option><option value="PB">PB</option><option value="PR">PR</option><option value="PE">PE</option><option value="PI">PI</option><option value="RJ">RJ</option><option value="RN">RN</option><option value="RS">RS</option><option value="RO">RO</option><option value="RR">RR</option><option value="SC">SC</option><option value="SP">SP</option><option value="SE">SE</option><option value="TO">TO</option></select>
+            <p class="msg-erro" id="erro-uf" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="currentColor"/></svg><span></span></p>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="painel">
+        <span class="grupo-rotulo" id="rotulo-janela">Quando você quer receber</span>
+        <p class="dica" id="dica-janela">O entregador não liga antes de chegar. Ele toca a campainha e espera até 5 minutos. Use as setas do teclado para trocar de opção.</p>
+        <div class="opcoes" role="radiogroup" id="grupo-janela" aria-labelledby="rotulo-janela" aria-describedby="dica-janela erro-janela" aria-required="true"></div>
+        <p class="msg-erro" id="erro-janela" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="currentColor"/></svg><span></span></p>
+      </div>
+
+      <div class="acoes-etapa">
+        <a class="botao-sec" href="receita.html">Voltar para a receita</a>
+        <button class="botao" type="submit">Continuar para a etapa 4: pagamento</button>
+      </div>
+    </form>
+  </div>
+  <aside class="resumo-pedido" data-resumo aria-labelledby="titulo-resumo"></aside>
+</div>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div>
+      <h2>Sobre este protótipo</h2>
+      <p>Redesign acessível feito para a disciplina SCC0580 — Acessibilidade em Sistemas Computacionais (ICMC/USP). Inspirado na análise do site da Drogaria São Paulo, sem vínculo com ela. Marca, preços e contatos são fictícios. O nome Drogaria São Carlos foi criado para este trabalho e não tem relação com farmácias reais de mesmo nome.</p>
+    </div>
+    <div>
+      <h2>Atendimento</h2>
+      <ul>
+        <li><a href="ajuda.html#fale-conosco">Falar com um farmacêutico</a></li>
+        <li><a href="ajuda.html#como-comprar">Como comprar</a></li>
+        <li><a href="ajuda.html#acessibilidade">Recursos de acessibilidade</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Origem das imagens</h2>
+      <p>O logotipo foi gerado por IA (Gemini, do Google) e cedido pela autora. As demais ilustrações são vetoriais e foram geradas por IA (Claude, da Anthropic) para este projeto. Nenhuma imagem reproduz marca ou embalagem real.</p>
+    </div>
+    <p class="credito">Fonte tipográfica: Atkinson Hyperlegible (Braille Institute, licença SIL OFL). Tradução para Libras: VLibras (Governo Federal).</p>
+  </div>
+</footer>
+<div id="anuncio" class="sr-only" role="status" aria-live="polite"></div>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>if (window.VLibras) { new window.VLibras.Widget("https://vlibras.gov.br/app"); }</script>
+<script src="js/dados.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

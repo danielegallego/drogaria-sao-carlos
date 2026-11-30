@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img"><title>Entregador entrega uma sacola de farmácia a uma senhora na porta de casa</title>
+<rect width="560" height="400" rx="20" fill="#E3ECF7"/>
+<rect x="0" y="330" width="560" height="70" fill="#D9D1C3"/>
+<rect x="430" y="70" width="100" height="90" rx="6" fill="#FFFFFF" stroke="#8C979C" stroke-width="3"/>
+<line x1="480" y1="70" x2="480" y2="160" stroke="#8C979C" stroke-width="3"/>
+<line x1="430" y1="115" x2="530" y2="115" stroke="#8C979C" stroke-width="3"/>
+<rect x="34" y="52" width="182" height="282" fill="#8C6A45"/>
+<rect x="48" y="66" width="154" height="268" fill="#3E4A4F"/>
+<rect x="196" y="66" width="20" height="268" fill="#B98D5E"/>
+<!-- senhora -->
+<rect x="108" y="296" width="14" height="36" fill="#E3B896"/>
+<rect x="134" y="296" width="14" height="36" fill="#E3B896"/>
+<rect x="100" y="328" width="26" height="10" rx="5" fill="#4A3A4F"/>
+<rect x="130" y="328" width="26" height="10" rx="5" fill="#4A3A4F"/>
+<rect x="96" y="186" width="66" height="118" rx="24" fill="#8E5A8A"/>
+<path d="M156 214 L210 238" stroke="#E3B896" stroke-width="13" stroke-linecap="round"/>
+<circle cx="128" cy="154" r="27" fill="#E3B896"/>
+<circle cx="128" cy="120" r="14" fill="#D4D4D4"/>
+<path d="M101 152 Q102 124 128 124 Q154 124 155 152 Q146 136 128 136 Q110 136 101 152Z" fill="#D4D4D4"/>
+<circle cx="118" cy="156" r="7" fill="none" stroke="#2B2B2B" stroke-width="2.5"/>
+<circle cx="139" cy="156" r="7" fill="none" stroke="#2B2B2B" stroke-width="2.5"/>
+<line x1="125" y1="156" x2="132" y2="156" stroke="#2B2B2B" stroke-width="2.5"/>
+<path d="M120 170 Q128 176 136 170" fill="none" stroke="#6B3E2E" stroke-width="2.5" stroke-linecap="round"/>
+<!-- sacola -->
+<path d="M226 230 Q244 196 262 230" fill="none" stroke="#134A8E" stroke-width="5"/>
+<rect x="212" y="228" width="64" height="74" rx="8" fill="#FFFFFF" stroke="#134A8E" stroke-width="4"/>
+<rect x="238" y="246" width="12" height="38" fill="#134A8E"/>
+<rect x="225" y="259" width="38" height="12" fill="#134A8E"/>
+<!-- entregador -->
+<rect x="312" y="296" width="20" height="38" fill="#33414A"/>
+<rect x="342" y="296" width="20" height="38" fill="#33414A"/>
+<rect x="306" y="328" width="30" height="10" rx="5" fill="#1E2A2F"/>
+<rect x="338" y="328" width="30" height="10" rx="5" fill="#1E2A2F"/>
+<rect x="302" y="178" width="70" height="124" rx="26" fill="#2F6F9F"/>
+<rect x="332" y="200" width="10" height="70" fill="#E7EEF4"/>
+<path d="M308 212 L268 230" stroke="#9C6B4E" stroke-width="13" stroke-linecap="round"/>
+<circle cx="337" cy="148" r="27" fill="#9C6B4E"/>
+<path d="M309 142 Q312 116 340 116 Q364 118 365 140 Z" fill="#24343A"/>
+<rect x="290" y="136" width="40" height="9" rx="4" fill="#24343A"/>
+<circle cx="328" cy="152" r="3" fill="#1E2A2F"/>
+<path d="M322 164 Q330 170 338 164" fill="none" stroke="#3B2418" stroke-width="2.5" stroke-linecap="round"/>
+<!-- planta -->
+<rect x="470" y="282" width="46" height="48" rx="6" fill="#B5674B"/>
+<path d="M493 282 Q470 240 480 214 Q496 246 493 282Z" fill="#3E7D4A"/>
+<path d="M493 282 Q514 236 532 230 Q520 262 493 282Z" fill="#4E9159"/>
+</svg>
