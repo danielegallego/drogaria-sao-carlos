@@ -343,6 +343,15 @@
   }
 
   /* ---------------------------------------------------------------
+     Conta opcional: o menu mostra "Minha conta" quando a pessoa entrou
+     --------------------------------------------------------------- */
+  function contaAtual() { return guardar.ler('conta', null); }
+  function iniciarConta() {
+    var c = contaAtual();
+    $$('[data-conta-rotulo]').forEach(function (el) { el.textContent = c ? 'Minha conta' : 'Entrar'; });
+  }
+
+  /* ---------------------------------------------------------------
      8. Carrinho
      --------------------------------------------------------------- */
   var MAX_CAIXAS = 6;
@@ -702,8 +711,15 @@
       if (avisar) anunciar('Escolhido: ' + r.innerText.replace(/\s+/g, ' ') + '.');
     });
 
-    // preenche o que já foi digitado antes (voltar não apaga nada)
+    // preenche o que já foi digitado antes (voltar não apaga nada);
+    // com conta, usa o endereço da última compra quando ainda não há nada digitado
     var salvo = pedido.entrega || {};
+    var ultimo = guardar.ler('ultimoPedido', null);
+    if (!pedido.entrega && contaAtual() && ultimo && ultimo.entrega) {
+      salvo = ultimo.entrega;
+      var aviso = $('#status-conta');
+      if (aviso) { aviso.hidden = false; $('p', aviso).textContent = 'Você entrou na sua conta, então preenchemos com os dados da sua última compra. Confira antes de continuar.'; }
+    }
     Object.keys(f).forEach(function (k) { if (salvo[k]) f[k].value = salvo[k]; });
     if (salvo.janela) rg.marcarValor(salvo.janela.id);
 
@@ -930,6 +946,56 @@
     $('#imprimir').addEventListener('click', function () { window.print(); });
   };
 
+  /* Entrar (opcional) */
+  paginas.entrar = function () {
+    var semConta = $('[data-sem-conta]'), comConta = $('[data-com-conta]');
+    var email = $('#email'), senha = $('#senha'), mostrar = $('#mostrar-senha');
+    // "Continuar" volta para a página de onde a pessoa veio, se for deste site
+    try {
+      var ref = document.referrer ? new URL(document.referrer) : null;
+      if (ref && ref.origin === window.location.origin && !/entrar\.html$/.test(ref.pathname)) {
+        $$('[data-voltar]').forEach(function (a) { a.href = ref.href; });
+      }
+    } catch (e) { /* mantém o início */ }
+    function mostrarEstado(focar) {
+      var c = contaAtual();
+      semConta.hidden = !!c;
+      comConta.hidden = !c;
+      if (c) $('#email-conta').textContent = c.email;
+      iniciarConta();
+      if (focar) $('#titulo-entrar').focus();
+    }
+    mostrar.addEventListener('click', function () {
+      var ver = mostrar.getAttribute('aria-pressed') !== 'true';
+      mostrar.setAttribute('aria-pressed', String(ver));
+      senha.type = ver ? 'text' : 'password';
+      anunciar(ver ? 'Senha visível.' : 'Senha escondida.');
+    });
+    $('#form-entrar').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var erros = [];
+      var v = email.value.trim();
+      var mEmail = !v ? 'Digite o seu e-mail.' : (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'Este e-mail parece incompleto. Exemplo: nome@email.com.' : '');
+      var mSenha = !senha.value ? 'Digite a sua senha.' : (senha.value.length < 6 ? 'A senha tem pelo menos 6 caracteres.' : '');
+      mostrarErro(email, mEmail); mostrarErro(senha, mSenha);
+      if (mEmail) erros.push(email);
+      if (mSenha) erros.push(senha);
+      if (erros.length) { erros[0].focus(); return; }
+      guardar.salvar('conta', { email: v });   // a senha nunca é guardada
+      senha.value = '';
+      $('#titulo-entrar').setAttribute('tabindex', '-1');
+      mostrarEstado(true);
+      anunciar('Você entrou como ' + v + '.');
+    });
+    $('#sair-conta').addEventListener('click', function () {
+      guardar.apagar('conta');
+      mostrarEstado(false);
+      email.focus();
+      anunciar('Você saiu da conta.');
+    });
+    mostrarEstado(false);
+  };
+
   /* ---------------------------------------------------------------
      Inicialização
      --------------------------------------------------------------- */
@@ -939,6 +1005,7 @@
     iniciarAbas();
     iniciarSanfonas();
     iniciarLeitura();
+    iniciarConta();
     atualizarContador();
     var pagina = document.body.getAttribute('data-pagina');
     if (paginas[pagina]) paginas[pagina]();

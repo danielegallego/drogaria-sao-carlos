@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrar (opcional) — Drogaria São Carlos</title>
+<meta name="description" content="Entrada opcional na conta. A compra não exige conta.">
+<link rel="icon" href="img/logo.png" type="image/png">
+<link rel="stylesheet" href="css/estilo.css">
+<script>/* aplica as preferências antes de desenhar a página, para não piscar */
+try{var d=document.documentElement,f=localStorage.getItem("serena:fonte"),c=localStorage.getItem("serena:contraste");
+if(f!==null)d.setAttribute("data-fonte",JSON.parse(f));if(c!==null&&JSON.parse(c))d.setAttribute("data-contraste","alto");}catch(e){}</script>
+</head>
+<body data-pagina="entrar">
+<a class="pular" href="#conteudo">Pular para o conteúdo principal</a>
+<header class="topo">
+<div class="faixa-topo">
+  <div class="container">
+    <p class="aviso-prototipo"><strong>Protótipo acadêmico.</strong> Nenhum pedido é real e nada é cobrado.</p>
+    <div class="barra-acess" role="toolbar" aria-label="Recursos de acessibilidade">
+      <button type="button" data-acao="diminuir"><span class="icone-a" aria-hidden="true">A−</span> Diminuir texto</button>
+      <button type="button" data-acao="aumentar"><span class="icone-a" aria-hidden="true">A+</span> Aumentar texto</button>
+      <button type="button" data-acao="padrao">Texto padrão</button>
+      <button type="button" data-acao="contraste" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg> Alto contraste</button>
+      <button type="button" data-acao="libras"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" width="18" height="18"><path d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-1V4a1.5 1.5 0 0 1 3 0v7m0-5.5a1.5 1.5 0 0 1 3 0V13c0 4-2.5 7-6.5 7-3 0-4.3-1.6-5.8-4.2L3.5 13a1.5 1.5 0 0 1 2.6-1.5L8 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> Libras</button>
+      <p class="nivel-fonte" id="nivel-fonte">Texto: 100%</p>
+    </div>
+  </div>
+</div>
+<div class="cabecalho">
+  <div class="container">
+    <a class="marca" href="index.html">
+      <img src="img/logo.png" alt="" width="80" height="80">
+      <span><span class="marca-nome">Drogaria São Carlos</span><span class="marca-slogan">O cuidado que você precisa, onde e quando precisar</span></span>
+    </a>
+    <form class="busca" role="search" action="busca.html" method="get">
+      <label for="campo-busca">Buscar remédio pelo nome</label>
+      <input type="search" id="campo-busca" name="q" placeholder="Exemplo: losartana" autocomplete="off">
+      <button class="botao" type="submit">Buscar</button>
+    </form>
+    <nav class="menu-principal" aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> Início</a></li>
+        <li>
+          <button type="button" class="botao-submenu" data-submenu aria-expanded="false" aria-controls="submenu-categorias"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg> Categorias <svg class="seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <ul class="submenu" id="submenu-categorias" hidden><li><a href="busca.html?categoria=pressao">Pressão alta</a></li><li><a href="busca.html?categoria=diabetes">Diabetes</a></li><li><a href="busca.html?categoria=tireoide">Tireoide</a></li><li><a href="busca.html?categoria=colesterol">Colesterol</a></li><li><a href="busca.html">Todos os remédios</a></li></ul>
+        </li>
+        <li><a href="ajuda.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg> Ajuda</a></li>
+        <li><a href="entrar.html" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20.5c.8-4 4-6.2 8-6.2s7.2 2.2 8 6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> <span data-conta-rotulo>Entrar</span></a></li>
+        <li><a href="carrinho.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h2.5l2.2 11h10.6l2-8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19.5" r="1.6" fill="currentColor"/><circle cx="17" cy="19.5" r="1.6" fill="currentColor"/></svg> Carrinho <span class="contador"><span data-contador>0</span> <span data-contador-rotulo>itens</span></span></a></li>
+      </ul>
+    </nav>
+  </div>
+</div>
+</header>
+<main id="conteudo" tabindex="-1">
+  <div class="container">
+<noscript><p class="aviso">Para comprar neste site, ative o JavaScript no seu navegador.</p></noscript>
+
+<h1 id="titulo-entrar">Entrar na sua conta</h1>
+
+<div class="leitura" data-leitura role="group" aria-labelledby="leitura-titulo">
+  <p class="leitura-titulo" id="leitura-titulo">Ouvir esta página</p>
+  <button type="button" class="botao-sec botao-pequeno" data-ler="ouvir">Ouvir</button>
+  <button type="button" class="botao-sec botao-pequeno" data-ler="pausar" disabled>Pausar</button>
+  <button type="button" class="botao-sec botao-pequeno" data-ler="parar" disabled>Parar</button>
+  <p class="leitura-status" role="status"></p>
+</div>
+<div class="aviso"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/></svg>
+  <div class="caixa-corpo">
+    <p><strong>A conta é opcional.</strong> Você pode procurar remédios e fazer a compra inteira sem entrar. Se entrar, o endereço da sua última compra já vem preenchido na próxima vez.</p>
+  </div>
+</div>
+
+<div data-sem-conta>
+  <form id="form-entrar" class="form-curto" novalidate>
+    
+<div class="campo">
+  <label for="email">E-mail</label>
+  <input type="email" id="email" name="email" placeholder="Exemplo: nome@email.com" aria-required="true" aria-describedby="erro-email" autocomplete="email" inputmode="email">
+  <p class="msg-erro" id="erro-email" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="currentColor"/></svg><span></span></p>
+</div>
+    <div class="campo">
+      <label for="senha">Senha</label>
+      <p class="dica" id="dica-senha">Você pode colar a senha ou usar o gerenciador de senhas do navegador. Neste protótipo, qualquer e-mail válido e senha com pelo menos 6 caracteres funcionam; nada é enviado.</p>
+      <div class="linha-senha">
+        <input type="password" id="senha" name="senha" aria-required="true" aria-describedby="dica-senha erro-senha" autocomplete="current-password">
+        <button type="button" class="botao-sec" id="mostrar-senha" aria-pressed="false" aria-controls="senha">Mostrar senha</button>
+      </div>
+      <p class="msg-erro" id="erro-senha" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="16.8" r="1.4" fill="currentColor"/></svg><span></span></p>
+    </div>
+    <div class="acoes">
+      <button type="submit" class="botao">Entrar</button>
+      <a class="botao-sec" href="index.html" data-voltar>Continuar sem entrar</a>
+    </div>
+  </form>
+</div>
+
+<div data-com-conta hidden>
+  <div class="sucesso" role="status"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="caixa-corpo">
+      <p>Você entrou como <strong id="email-conta"></strong>.</p>
+    </div>
+  </div>
+  <div class="acoes">
+    <a class="botao" href="index.html" data-voltar>Continuar comprando</a>
+    <button type="button" class="botao-sec" id="sair-conta">Sair da conta</button>
+  </div>
+</div>
+  </div>
+</main>
+<footer class="rodape">
+  <div class="container">
+    <div>
+      <h2>Sobre este protótipo</h2>
+      <p>Redesign acessível feito para a disciplina SCC0580 — Acessibilidade em Sistemas Computacionais (ICMC/USP). Inspirado na análise do site da Drogaria São Paulo, sem vínculo com ela. Marca, preços e contatos são fictícios. O nome Drogaria São Carlos foi criado para este trabalho e não tem relação com farmácias reais de mesmo nome.</p>
+    </div>
+    <div>
+      <h2>Atendimento</h2>
+      <ul>
+        <li><a href="ajuda.html#fale-conosco">Falar com um farmacêutico</a></li>
+        <li><a href="ajuda.html#como-comprar">Como comprar</a></li>
+        <li><a href="ajuda.html#acessibilidade">Recursos de acessibilidade</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>Origem das imagens</h2>
+      <p>O logotipo foi gerado por IA (Gemini, do Google) e cedido pela autora. As demais ilustrações são vetoriais e foram geradas por IA (Claude, da Anthropic) para este projeto. Nenhuma imagem reproduz marca ou embalagem real.</p>
+    </div>
+    <p class="credito">Fonte tipográfica: Atkinson Hyperlegible (Braille Institute, licença SIL OFL). Tradução para Libras: VLibras (Governo Federal).</p>
+  </div>
+</footer>
+<div id="anuncio" class="sr-only" role="status" aria-live="polite"></div>
+<div vw class="enabled">
+  <div vw-access-button class="active"></div>
+  <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
+</div>
+<script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+<script>if (window.VLibras) { new window.VLibras.Widget("https://vlibras.gov.br/app"); }</script>
+<script src="js/dados.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

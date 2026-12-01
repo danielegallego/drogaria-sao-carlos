@@ -29,7 +29,7 @@ Dados para testar:
 
 | Pasta/arquivo | Conteúdo |
 |---|---|
-| `*.html` | 15 páginas (início, busca, 6 produtos, 5 etapas, confirmação, ajuda) |
+| `*.html` | 16 páginas (início, busca, 6 produtos, 5 etapas, confirmação, ajuda, entrar) |
 | `css/estilo.css` | Identidade visual, tema de alto contraste, níveis de tamanho de texto, responsividade |
 | `js/app.js` | Barra de acessibilidade, componentes WAI-ARIA, carrinho, máscaras e validações |
 | `js/dados.js` | Catálogo fictício |

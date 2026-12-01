@@ -156,7 +156,11 @@ strong { font-weight: 700; }
 .marca { display: inline-flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--texto); }
 .marca { max-width: 100%; }
 .marca > span { min-width: 0; }
-.marca img { width: 3rem; height: 3rem; flex: none; }
+.marca img { width: 4.5rem; height: 4.5rem; flex: none; }
+.form-curto { max-width: 36rem; }
+.linha-senha { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.linha-senha input { flex: 1 1 14rem; max-width: 24rem; min-width: 0; }
+#mostrar-senha[aria-pressed="true"] { background: var(--primaria-clara); border-width: 3px; }
 .marca-nome { font-size: 1.35rem; font-weight: 700; line-height: 1.1; display: block; }
 .marca-slogan { font-size: .85rem; color: var(--texto-2); display: block; }
 
@@ -348,13 +352,14 @@ legend { font-weight: 700; font-size: 1.2rem; padding: 0 .4rem; }
 .campo:first-of-type { margin-top: .5rem; }
 .campo > label, .rotulo { display: block; font-weight: 700; margin-bottom: .15rem; }
 .opcional { font-weight: 400; color: var(--texto-2); }
-input[type="text"], input[type="search"], input[type="tel"], input[type="email"], select {
+input[type="text"], input[type="search"], input[type="tel"], input[type="email"], input[type="password"], select {
   font: inherit; width: 100%; min-height: 3rem; padding: .55rem .8rem; color: var(--texto);
   background: var(--superficie); border: 2px solid var(--borda); border-radius: var(--raio-p);
 }
 input::placeholder { color: #5D6B7E; opacity: 1; }
 html[data-contraste="alto"] input::placeholder { color: #D0D0D0; }
 input[aria-invalid="true"], select[aria-invalid="true"] { border-color: var(--erro); border-width: 3px; }
+.link-bula { margin: 1.25rem 0 .3rem; font-weight: 700; }
 .largura-curta { max-width: 14rem; }
 .largura-media { max-width: 24rem; }
 .linha-campos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 1rem; }
@@ -449,6 +454,7 @@ thead th { background: var(--primaria-clara); }
   .rodape .container { grid-template-columns: 1fr 1fr; }
 }
 @media (max-width: 640px) {
+  .marca img { width: 3.75rem; height: 3.75rem; }
   h1 { font-size: 1.6rem; }
   .cabecalho .container { grid-template-columns: minmax(0, 1fr); }
   .busca input { flex-basis: 100%; }
@@ -497,6 +503,24 @@ html[data-fonte="5"] .resultado, html[data-fonte="6"] .resultado { grid-template
   :is(html[data-fonte="4"], html[data-fonte="5"], html[data-fonte="6"]) .linhas-valor { grid-template-columns: minmax(0, 1fr); gap: 0; }
   :is(html[data-fonte="4"], html[data-fonte="5"], html[data-fonte="6"]) .linhas-valor dd { text-align: left; margin-bottom: .5rem; }
   :is(html[data-fonte="4"], html[data-fonte="5"], html[data-fonte="6"]) .linhas-valor dd.total { border-top: 0; padding-top: 0; margin-top: 0; }
+}
+
+/* ---------- Modo de cores forçadas (alto contraste do Windows) ----------
+   O sistema troca as cores de fundo; os estados que dependiam de fundo
+   (opção marcada, interruptor, botão pressionado, etapas) passam a usar as cores do sistema. */
+@media (forced-colors: active) {
+  .opcao[aria-checked="true"] { border-color: Highlight; }
+  .opcao[aria-checked="true"] .marcador { border-color: Highlight; }
+  .opcao[aria-checked="true"] .marcador::after { forced-color-adjust: none; background: Highlight; }
+  .interruptor .trilho { forced-color-adjust: none; background: Canvas; border: 2px solid CanvasText; }
+  .interruptor .trilho::after { forced-color-adjust: none; background: CanvasText; top: calc(.2rem - 2px); left: calc(.2rem - 2px); }
+  .interruptor[aria-checked="true"] .trilho { background: Highlight; border-color: Highlight; }
+  .interruptor[aria-checked="true"] .trilho::after { background: HighlightText; left: calc(1.6rem - 2px); }
+  .barra-acess button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .barra-acess button[aria-pressed="true"] svg { color: HighlightText; }
+  #mostrar-senha[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+  .etapas li { border-top-color: GrayText; }
+  .etapas li.feita, .etapas li[aria-current="step"] { border-top-color: Highlight; }
 }
 
 /* ---------- Impressão (resumo do pedido) ---------- */
