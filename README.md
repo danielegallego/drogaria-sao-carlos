@@ -16,7 +16,7 @@ O site é só HTML, CSS e JavaScript, sem etapa de build. VLibras e a busca de C
 
 ## Caminho feliz (fluxo completo)
 
-Início → busca ou categoria → página do remédio → **1. Carrinho** → **2. Receita** → **3. Entrega**
+Início → busca, menu Categorias ou departamento com filtros → página do remédio → **1. Carrinho** → **2. Receita** → **3. Entrega**
 → **4. Pagamento** → **5. Revisão** → Pedido confirmado.
 
 Dados para testar:
@@ -29,7 +29,7 @@ Dados para testar:
 
 | Pasta/arquivo | Conteúdo |
 |---|---|
-| `*.html` | 16 páginas (início, busca, 6 produtos, 5 etapas, confirmação, ajuda, entrar) |
+| `*.html` | 28 páginas (início, busca e departamentos, 18 produtos, 5 etapas, confirmação, ajuda, entrar) |
 | `css/estilo.css` | Identidade visual, tema de alto contraste, níveis de tamanho de texto, responsividade |
 | `js/app.js` | Barra de acessibilidade, componentes WAI-ARIA, carrinho, máscaras e validações |
 | `js/dados.js` | Catálogo fictício |

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Remédios — Drogaria São Carlos</title>
-<meta name="description" content="Lista e busca de remédios de uso contínuo.">
+<title>Produtos — Drogaria São Carlos</title>
+<meta name="description" content="Departamentos, filtros e busca de produtos.">
 <link rel="icon" href="img/logo.png" type="image/png">
 <link rel="stylesheet" href="css/estilo.css">
 <script>/* aplica as preferências antes de desenhar a página, para não piscar */
@@ -34,16 +34,16 @@ if(f!==null)d.setAttribute("data-fonte",JSON.parse(f));if(c!==null&&JSON.parse(c
       <span><span class="marca-nome">Drogaria São Carlos</span><span class="marca-slogan">O cuidado que você precisa, onde e quando precisar</span></span>
     </a>
     <form class="busca" role="search" action="busca.html" method="get">
-      <label for="campo-busca">Buscar remédio pelo nome</label>
+      <label for="campo-busca">Buscar remédio ou produto pelo nome</label>
       <input type="search" id="campo-busca" name="q" placeholder="Exemplo: losartana" autocomplete="off">
       <button class="botao" type="submit">Buscar</button>
     </form>
     <nav class="menu-principal" aria-label="Menu principal">
       <ul>
         <li><a href="index.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg> Início</a></li>
-        <li>
+        <li class="item-categorias">
           <button type="button" class="botao-submenu" data-submenu aria-expanded="false" aria-controls="submenu-categorias"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="2"/></svg> Categorias <svg class="seta" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-          <ul class="submenu" id="submenu-categorias" hidden><li><a href="busca.html?categoria=pressao">Pressão alta</a></li><li><a href="busca.html?categoria=diabetes">Diabetes</a></li><li><a href="busca.html?categoria=tireoide">Tireoide</a></li><li><a href="busca.html?categoria=colesterol">Colesterol</a></li><li><a href="busca.html">Todos os remédios</a></li></ul>
+          <div class="submenu painel-categorias" id="submenu-categorias" hidden><ul class="departamentos"><li class="grupo-dep"><a class="link-dep" id="menu-dep-medicamentos" href="busca.html?departamento=medicamentos" data-dep="medicamentos">Medicamentos</a><ul aria-labelledby="menu-dep-medicamentos"><li><a href="busca.html?departamento=medicamentos&amp;categoria=pressao" data-cat="pressao">Pressão alta</a></li><li><a href="busca.html?departamento=medicamentos&amp;categoria=diabetes" data-cat="diabetes">Diabetes</a></li><li><a href="busca.html?departamento=medicamentos&amp;categoria=tireoide" data-cat="tireoide">Tireoide</a></li><li><a href="busca.html?departamento=medicamentos&amp;categoria=colesterol" data-cat="colesterol">Colesterol</a></li><li><a href="busca.html?departamento=medicamentos&amp;categoria=dor-febre" data-cat="dor-febre">Dor e febre</a></li></ul></li><li class="grupo-dep"><a class="link-dep" id="menu-dep-saude" href="busca.html?departamento=saude" data-dep="saude">Saúde e bem-estar</a><ul aria-labelledby="menu-dep-saude"><li><a href="busca.html?departamento=saude&amp;categoria=vitaminas" data-cat="vitaminas">Vitaminas e suplementos</a></li><li><a href="busca.html?departamento=saude&amp;categoria=aparelhos" data-cat="aparelhos">Aparelhos de medição</a></li><li><a href="busca.html?departamento=saude&amp;categoria=primeiros-socorros" data-cat="primeiros-socorros">Primeiros socorros</a></li></ul></li><li class="grupo-dep"><a class="link-dep" id="menu-dep-higiene" href="busca.html?departamento=higiene" data-dep="higiene">Higiene e cuidado pessoal</a><ul aria-labelledby="menu-dep-higiene"><li><a href="busca.html?departamento=higiene&amp;categoria=cabelo" data-cat="cabelo">Cabelo</a></li><li><a href="busca.html?departamento=higiene&amp;categoria=banho" data-cat="banho">Banho</a></li><li><a href="busca.html?departamento=higiene&amp;categoria=boca" data-cat="boca">Saúde bucal</a></li></ul></li><li class="grupo-dep"><a class="link-dep" id="menu-dep-beleza" href="busca.html?departamento=beleza" data-dep="beleza">Beleza</a><ul aria-labelledby="menu-dep-beleza"><li><a href="busca.html?departamento=beleza&amp;categoria=protecao-solar" data-cat="protecao-solar">Proteção solar</a></li><li><a href="busca.html?departamento=beleza&amp;categoria=hidratacao" data-cat="hidratacao">Hidratação</a></li></ul></li></ul><p class="todos-produtos"><a class="link-dep" href="busca.html" data-todos>Todos os produtos</a></p></div>
         </li>
         <li><a href="ajuda.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9.4 9.3a2.7 2.7 0 1 1 3.9 2.4c-.8.4-1.3 1-1.3 1.9v.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17.3" r="1.3" fill="currentColor"/></svg> Ajuda</a></li>
         <li><a href="entrar.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20.5c.8-4 4-6.2 8-6.2s7.2 2.2 8 6.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg> <span data-conta-rotulo>Entrar</span></a></li>
@@ -57,7 +57,9 @@ if(f!==null)d.setAttribute("data-fonte",JSON.parse(f));if(c!==null&&JSON.parse(c
   <div class="container">
 <noscript><p class="aviso">Para comprar neste site, ative o JavaScript no seu navegador.</p></noscript>
 
-<h1 id="titulo-busca">Todos os remédios</h1>
+<nav class="trilha" aria-label="Você está em" id="trilha-busca" hidden><ol></ol></nav>
+<h1 id="titulo-busca">Todos os produtos</h1>
+<p class="intro" id="descricao-busca" hidden></p>
 
 <div class="leitura" data-leitura role="group" aria-labelledby="leitura-titulo">
   <p class="leitura-titulo" id="leitura-titulo">Ouvir esta página</p>
@@ -67,15 +69,36 @@ if(f!==null)d.setAttribute("data-fonte",JSON.parse(f));if(c!==null&&JSON.parse(c
   <p class="leitura-status" role="status"></p>
 </div>
 <p id="contagem" role="status"></p>
-<div class="aviso" id="sem-resultados" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/></svg>
-  <div class="caixa-corpo">
-    <h2>Não encontramos “<span id="termo-vazio"></span>”</h2>
-    <p>Confira se o nome está escrito como na receita. Você também pode procurar pelo tratamento:</p>
-    <ul><li><a href="busca.html?categoria=pressao">Pressão alta</a></li><li><a href="busca.html?categoria=diabetes">Diabetes</a></li><li><a href="busca.html?categoria=tireoide">Tireoide</a></li><li><a href="busca.html?categoria=colesterol">Colesterol</a></li></ul>
-    <p><a href="busca.html">Ver todos os remédios</a></p>
+<div class="pagina-lista" id="pagina-lista">
+  <form class="filtros" id="filtros" action="busca.html" method="get" aria-labelledby="titulo-filtros" novalidate hidden>
+    <h2 id="titulo-filtros">Filtrar</h2>
+    <p class="dica" id="dica-filtros">Marque uma ou mais opções e aperte Aplicar filtros. A lista só muda quando você apertar o botão.</p>
+    <input type="hidden" name="departamento" id="filtro-departamento" value="">
+    <div id="grupos-filtro"></div>
+    <div class="acoes-filtro">
+      <button type="submit" class="botao">Aplicar filtros</button>
+      <button type="button" class="botao-sec" id="limpar-filtros">Limpar filtros</button>
+    </div>
+  </form>
+  <div class="area-resultados">
+    <h2 class="titulo-resultados" id="titulo-resultados" tabindex="-1"></h2>
+    <p class="filtros-ativos" id="filtros-ativos" hidden></p>
+    <div class="aviso" id="sem-filtro" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/></svg>
+      <div class="caixa-corpo">
+        <p>Nenhum produto deste departamento tem todas as opções marcadas. Desmarque alguma opção ou use o botão Limpar filtros.</p>
+      </div>
+    </div>
+    <div class="aviso" id="sem-resultados" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="7.5" r="1.4" fill="currentColor"/></svg>
+      <div class="caixa-corpo">
+        <h3>Não encontramos “<span id="termo-vazio"></span>”</h3>
+        <p>Confira se o nome está escrito como na receita ou na embalagem. Você também pode procurar por departamento:</p>
+        <ul><li><a href="busca.html?departamento=medicamentos">Medicamentos</a></li><li><a href="busca.html?departamento=saude">Saúde e bem-estar</a></li><li><a href="busca.html?departamento=higiene">Higiene e cuidado pessoal</a></li><li><a href="busca.html?departamento=beleza">Beleza</a></li></ul>
+        <p><a href="busca.html">Ver todos os produtos</a></p>
+      </div>
+    </div>
+    <ul class="lista-resultados" id="resultados"></ul>
   </div>
 </div>
-<ul class="lista-resultados" id="resultados"></ul>
   </div>
 </main>
 <footer class="rodape">

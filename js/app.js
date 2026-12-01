@@ -5,7 +5,7 @@
 (function () {
   'use strict';
 
-  var DADOS = window.SERENA || { produtos: [], categorias: [], frete: 0 };
+  var DADOS = window.SERENA || { produtos: [], categorias: [], departamentos: [], frete: 0 };
   var raiz = document.documentElement;
 
   /* ---------------------------------------------------------------
@@ -44,6 +44,15 @@
   function semAcento(s) { return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim(); }
   function produtoPorId(id) { return DADOS.produtos.filter(function (p) { return p.id === id; })[0]; }
   function plural(n, um, varios) { return n + ' ' + (n === 1 ? um : varios); }
+  function departamentoPorId(id) { return DADOS.departamentos.filter(function (d) { return d.id === id; })[0]; }
+  function categoriaPorId(id) { return DADOS.categorias.filter(function (c) { return c.id === id; })[0]; }
+  /* Nome com a dose (remédios) ou só o nome (demais produtos) */
+  function nomeProduto(p) { return p.dose ? p.nome + ' ' + p.dose : p.nome; }
+  function apresDe(p, qtd) { return p.apresentacoes.filter(function (a) { return a.qtd === qtd; })[0] || p.apresentacoes[0]; }
+  /* Unidade de venda de cada produto: caixa, frasco, tubo, pote... (com o gênero, para "um"/"uma") */
+  function unidades(p, n) { return plural(n, p.unidade[0], p.unidade[1]); }
+  function umaUnidade(p) { return (p.unidade[2] === 'f' ? 'Uma ' : 'Um ') + p.unidade[0]; }
+  function precisaReceita(c) { return c.some(function (i) { var p = produtoPorId(i.id); return p && p.receita; }); }
 
   var ICONES = {
     ok: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 12.5l3.2 3.2L17 9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -133,21 +142,31 @@
   }
 
   /* ---------------------------------------------------------------
-     2. Submenu de categorias (botão com aria-expanded + aria-controls)
+     2. Menu Categorias: padrão "disclosure" de navegação (WAI-ARIA APG).
+     O botão tem aria-expanded e aria-controls. O painel tem uma lista de
+     departamentos; cada um é um link seguido de uma lista aninhada rotulada
+     pelo link (aria-labelledby). Não usamos role="menu": o APG o reserva
+     para menus de aplicativo, e em navegação de site ele muda o modo de
+     leitura dos leitores de tela.
+     Teclado: ↓ no botão abre e vai ao primeiro link; ↑/↓ andam pelos links;
+     ←/→ pulam de departamento; Home/End vão ao primeiro e ao último link;
+     Esc fecha e devolve o foco ao botão; Tab segue a ordem normal e, ao
+     sair do painel, ele fecha.
      --------------------------------------------------------------- */
   function iniciarSubmenus() {
     $$('[data-submenu]').forEach(function (botao) {
-      var menu = document.getElementById(botao.getAttribute('aria-controls'));
-      if (!menu) return;
-      function links() { return $$('a', menu); }
+      var painel = document.getElementById(botao.getAttribute('aria-controls'));
+      if (!painel) return;
+      function links() { return $$('a', painel); }
+      function inicios() { return $$('.link-dep', painel); }
       function abrir(focarPrimeiro) {
         botao.setAttribute('aria-expanded', 'true');
-        menu.hidden = false;
+        painel.hidden = false;
         if (focarPrimeiro) links()[0].focus();
       }
       function fechar(devolverFoco) {
         botao.setAttribute('aria-expanded', 'false');
-        menu.hidden = true;
+        painel.hidden = true;
         if (devolverFoco) botao.focus();
       }
       botao.addEventListener('click', function () {
@@ -157,19 +176,28 @@
         if (e.key === 'ArrowDown') { e.preventDefault(); abrir(true); }
         else if (e.key === 'Escape') fechar(true);
       });
-      menu.addEventListener('keydown', function (e) {
+      painel.addEventListener('keydown', function (e) {
         var ls = links(), i = ls.indexOf(document.activeElement);
-        if (e.key === 'ArrowDown') { e.preventDefault(); ls[(i + 1) % ls.length].focus(); }
-        else if (e.key === 'ArrowUp') { e.preventDefault(); ls[(i - 1 + ls.length) % ls.length].focus(); }
-        else if (e.key === 'Home') { e.preventDefault(); ls[0].focus(); }
-        else if (e.key === 'End') { e.preventDefault(); ls[ls.length - 1].focus(); }
-        else if (e.key === 'Escape') { e.preventDefault(); fechar(true); }
+        if (e.key === 'Escape') { e.preventDefault(); fechar(true); return; }
+        if (i < 0) return;
+        var cab = inicios(), atual = 0;
+        cab.forEach(function (c, k) { if (ls.indexOf(c) <= i) atual = k; });
+        var alvo = null;
+        if (e.key === 'ArrowDown') alvo = ls[(i + 1) % ls.length];
+        else if (e.key === 'ArrowUp') alvo = ls[(i - 1 + ls.length) % ls.length];
+        else if (e.key === 'ArrowRight') alvo = cab[(atual + 1) % cab.length];
+        else if (e.key === 'ArrowLeft') alvo = cab[(atual - 1 + cab.length) % cab.length];
+        else if (e.key === 'Home') alvo = ls[0];
+        else if (e.key === 'End') alvo = ls[ls.length - 1];
+        if (!alvo) return;
+        e.preventDefault();
+        alvo.focus();
       });
       document.addEventListener('click', function (e) {
-        if (!botao.contains(e.target) && !menu.contains(e.target)) fechar(false);
+        if (!botao.contains(e.target) && !painel.contains(e.target)) fechar(false);
       });
-      menu.addEventListener('focusout', function (e) {
-        if (e.relatedTarget && !menu.contains(e.relatedTarget) && e.relatedTarget !== botao) fechar(false);
+      painel.addEventListener('focusout', function (e) {
+        if (e.relatedTarget && !painel.contains(e.relatedTarget) && e.relatedTarget !== botao) fechar(false);
       });
     });
   }
@@ -359,14 +387,13 @@
   function salvarCarrinho(c) { guardar.salvar('carrinho', c); atualizarContador(); }
   function precoDe(item) {
     var p = produtoPorId(item.id);
-    var ap = p.apresentacoes.filter(function (a) { return a.qtd === item.apres; })[0];
-    return ap ? ap.preco : 0;
+    return p ? apresDe(p, item.apres).preco : 0;
   }
   function totalCaixas(c) { return c.reduce(function (s, i) { return s + i.caixas; }, 0); }
   function subtotal(c) { return c.reduce(function (s, i) { return s + precoDe(i) * i.caixas; }, 0); }
   function nomeItem(item) {
     var p = produtoPorId(item.id);
-    return p.nome + ' ' + p.dose + ' (' + item.apres + ' comprimidos)';
+    return nomeProduto(p) + ' (' + apresDe(p, item.apres).rotulo + ')';
   }
   function atualizarContador() {
     var n = totalCaixas(lerCarrinho());
@@ -378,7 +405,7 @@
     var sub = subtotal(c);
     var h = '<h2 id="titulo-resumo">Resumo do pedido</h2><ul class="mini-itens">';
     c.forEach(function (i) { h += '<li>' + i.caixas + ' × ' + esc(nomeItem(i)) + '</li>'; });
-    h += '</ul><dl class="linhas-valor"><dt>Remédios</dt><dd>' + brl(sub) + '</dd>' +
+    h += '</ul><dl class="linhas-valor"><dt>Produtos</dt><dd>' + brl(sub) + '</dd>' +
          '<dt>Entrega (valor fixo)</dt><dd>' + brl(DADOS.frete) + '</dd>' +
          '<dt class="total">Total</dt><dd class="total">' + brl(sub + (comFrete === false ? 0 : DADOS.frete)) + '</dd></dl>';
     return h;
@@ -471,44 +498,143 @@
      --------------------------------------------------------------- */
   var paginas = {};
 
-  /* Busca e categorias */
+  /* Busca, departamentos e filtros.
+     Os filtros são caixas de marcar nativas dentro de <fieldset>/<legend>.
+     A lista só muda quando a pessoa aperta "Aplicar filtros" (nada muda
+     sozinho ao marcar uma caixa). Depois de aplicar, o foco vai para o
+     título dos resultados, que diz quantos produtos foram encontrados. */
+  function etiquetaProduto(p) {
+    if (p.receita) return '<p class="etiqueta-receita">' + ICONES.info + ' Precisa de receita</p>';
+    if (p.tipo === 'medicamento') return '<p class="etiqueta-livre">Venda sem receita</p>';
+    return '';
+  }
   paginas.busca = function () {
     var params = new URLSearchParams(window.location.search);
     var q = (params.get('q') || '').trim();
-    var cat = params.get('categoria');
-    var titulo = $('#titulo-busca'), contagem = $('#contagem'), lista = $('#resultados'), vazio = $('#sem-resultados');
+    var cats = params.getAll('categoria').filter(categoriaPorId);
+    var dep = departamentoPorId(params.get('departamento'));
+    // Endereços antigos (busca.html?categoria=pressao) continuam funcionando
+    if (!dep && cats.length) dep = departamentoPorId(categoriaPorId(cats[0]).departamento);
+    if (dep) cats = cats.filter(function (c) { return categoriaPorId(c).departamento === dep.id; });
+    var receitas = params.getAll('receita').filter(function (r) { return r === 'sim' || r === 'nao'; });
+    if (q) dep = null;
+    var titulo = $('#titulo-busca'), descricao = $('#descricao-busca'), contagem = $('#contagem');
+    var lista = $('#resultados'), tituloRes = $('#titulo-resultados'), ativos = $('#filtros-ativos');
+    var semRes = $('#sem-resultados'), semFiltro = $('#sem-filtro');
+    var form = $('#filtros'), grupos = $('#grupos-filtro'), trilha = $('#trilha-busca');
     var campo = $('#campo-busca');
     if (campo && q) campo.value = q;
-    var lista_ = DADOS.produtos.slice();
-    var categoria = DADOS.categorias.filter(function (c) { return c.id === cat; })[0];
-    if (q) {
+
+    function nomesFiltros() {
+      var n = cats.map(function (c) { return categoriaPorId(c).nome; });
+      if (receitas.indexOf('sim') >= 0) n.push('Precisa de receita');
+      if (receitas.indexOf('nao') >= 0) n.push('Não precisa de receita');
+      return n;
+    }
+    function caixaFiltro(nome, valor, rotulo, n) {
+      var id = 'filtro-' + nome + '-' + valor;
+      return '<div class="caixa-marcar"><input type="checkbox" id="' + id + '" name="' + nome + '" value="' + valor + '">' +
+        '<label for="' + id + '">' + esc(rotulo) + ' <span class="qtd-filtro">(' + plural(n, 'produto', 'produtos') + ')</span></label></div>';
+    }
+    function montarFiltros() {
+      $('#filtro-departamento').value = dep.id;
+      var doDep = DADOS.produtos.filter(function (p) { return p.departamento === dep.id; });
+      var h = '<fieldset><legend>' + esc(dep.rotuloFiltro) + '</legend>';
+      dep.categorias.forEach(function (c) {
+        h += caixaFiltro('categoria', c.id, c.nome, doDep.filter(function (p) { return p.categoria === c.id; }).length);
+      });
+      h += '</fieldset>';
+      var com = doDep.filter(function (p) { return p.receita; }).length;
+      if (com > 0 && com < doDep.length) {
+        h += '<fieldset><legend>Receita</legend>' + caixaFiltro('receita', 'sim', 'Precisa de receita', com) +
+          caixaFiltro('receita', 'nao', 'Não precisa de receita', doDep.length - com) + '</fieldset>';
+      }
+      grupos.innerHTML = h;
+      form.hidden = false;
+    }
+    function sincronizarCaixas() {
+      $$('input[type="checkbox"]', form).forEach(function (cb) {
+        cb.checked = (cb.name === 'categoria' ? cats : receitas).indexOf(cb.value) >= 0;
+      });
+    }
+    function atualizarEndereco() {
+      var u = new URLSearchParams();
+      u.set('departamento', dep.id);
+      cats.forEach(function (c) { u.append('categoria', c); });
+      receitas.forEach(function (r) { u.append('receita', r); });
+      try { window.history.replaceState(null, '', 'busca.html?' + u.toString()); } catch (e) { /* ignora */ }
+    }
+    function marcarMenuAtual() {
+      $$('#submenu-categorias a').forEach(function (a) { a.removeAttribute('aria-current'); });
+      var alvo = null;
+      if (dep && !receitas.length && cats.length === 0) alvo = $('#submenu-categorias [data-dep="' + dep.id + '"]');
+      else if (dep && !receitas.length && cats.length === 1) alvo = $('#submenu-categorias [data-cat="' + cats[0] + '"]');
+      else if (!dep && !params.has('q')) alvo = $('#submenu-categorias [data-todos]');
+      if (alvo) alvo.setAttribute('aria-current', 'page');
+    }
+    function render(focar) {
       var termo = semAcento(q);
-      lista_ = lista_.filter(function (p) { return semAcento(p.nome + ' ' + p.dose + ' ' + p.busca).indexOf(termo) >= 0; });
+      var res = DADOS.produtos.filter(function (p) {
+        if (q) return semAcento(p.nome + ' ' + p.dose + ' ' + p.busca).indexOf(termo) >= 0;
+        if (dep && p.departamento !== dep.id) return false;
+        if (cats.length && cats.indexOf(p.categoria) < 0) return false;
+        if (receitas.length && receitas.indexOf(p.receita ? 'sim' : 'nao') < 0) return false;
+        return true;
+      });
+      var filtros = dep ? nomesFiltros() : [];
+      tituloRes.textContent = res.length ? plural(res.length, 'produto encontrado', 'produtos encontrados') : 'Nenhum produto encontrado';
+      ativos.hidden = !filtros.length;
+      ativos.textContent = filtros.length ? 'Filtros em uso: ' + filtros.join(', ') + '.' : '';
+      semFiltro.hidden = !(dep && !res.length);
+      semRes.hidden = !(q && !res.length);
+      if (q && !res.length) $('#termo-vazio').textContent = q;
+      lista.innerHTML = res.map(function (p) {
+        var menor = p.apresentacoes[0];
+        return '<li class="resultado"><img src="img/' + p.imagem + '" alt="' + esc(p.alt) + '" width="480" height="360">' +
+          '<div><h3>' + esc(nomeProduto(p)) + '</h3>' + etiquetaProduto(p) +
+          '<p>' + esc(p.resumo) + '</p>' +
+          '<p><strong>' + esc(menor.desc) + ': ' + brl(menor.preco) + '</strong></p>' +
+          '<a class="botao-sec botao-pequeno" href="produto-' + p.id + '.html">Ver detalhes de ' + esc(nomeProduto(p)) + '</a></div></li>';
+      }).join('');
+      if (dep) document.title = dep.nome + (filtros.length ? ': ' + filtros.join(', ').toLowerCase() : '') + ' — Drogaria São Carlos';
+      marcarMenuAtual();
+      if (focar) tituloRes.focus();
+    }
+
+    var atual;
+    if (q) {
+      atual = 'Busca por “' + q + '”';
       titulo.textContent = 'Resultado da busca por “' + q + '”';
       document.title = 'Busca por “' + q + '” — Drogaria São Carlos';
-    } else if (categoria) {
-      lista_ = lista_.filter(function (p) { return p.categoria === categoria.id; });
-      titulo.textContent = 'Remédios para ' + categoria.nome.toLowerCase();
-      document.title = 'Remédios para ' + categoria.nome.toLowerCase() + ' — Drogaria São Carlos';
+    } else if (dep) {
+      atual = dep.nome;
+      titulo.textContent = dep.nome;
+      descricao.textContent = dep.descricao;
+      descricao.hidden = false;
+      montarFiltros();
+      sincronizarCaixas();
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        cats = $$('input[name="categoria"]:checked', form).map(function (cb) { return cb.value; });
+        receitas = $$('input[name="receita"]:checked', form).map(function (cb) { return cb.value; });
+        atualizarEndereco();
+        render(true);
+      });
+      $('#limpar-filtros').addEventListener('click', function () {
+        cats = []; receitas = [];
+        sincronizarCaixas();
+        atualizarEndereco();
+        render(true);
+      });
     } else {
-      titulo.textContent = 'Todos os remédios';
+      atual = 'Todos os produtos';
+      titulo.textContent = 'Todos os produtos';
+      document.title = 'Todos os produtos — Drogaria São Carlos';
     }
-    if (params.has('q') && !q) {
-      contagem.textContent = 'Você não digitou o nome do remédio. Abaixo estão todos os remédios.';
-    } else {
-      contagem.textContent = lista_.length ? plural(lista_.length, 'remédio encontrado.', 'remédios encontrados.') : '';
-    }
-    vazio.hidden = lista_.length > 0;
-    if (!lista_.length) $('#termo-vazio').textContent = q;
-    lista.innerHTML = lista_.map(function (p) {
-      var menor = p.apresentacoes[0];
-      return '<li class="resultado"><img src="img/' + p.imagem + '" alt="' + esc(p.alt) + '" width="480" height="360">' +
-        '<div><h2>' + esc(p.nome + ' ' + p.dose) + '</h2>' +
-        '<p class="etiqueta-receita">' + ICONES.info + ' Precisa de receita</p>' +
-        '<p>' + esc(p.resumo) + '</p>' +
-        '<p><strong>Caixa com ' + menor.qtd + ' comprimidos: ' + brl(menor.preco) + '</strong></p>' +
-        '<a class="botao-sec botao-pequeno" href="produto-' + p.id + '.html">Ver detalhes de ' + esc(p.nome) + '</a></div></li>';
-    }).join('');
+    $('ol', trilha).innerHTML = '<li><a href="index.html">Início</a></li><li aria-current="page">' + esc(atual) + '</li>';
+    trilha.hidden = false;
+    if (params.has('q') && !q) contagem.textContent = 'Você não digitou o nome do produto. Abaixo estão todos os produtos.';
+    render(false);
   };
 
   /* Produto */
@@ -516,24 +642,25 @@
     var area = $('[data-produto]');
     var p = produtoPorId(area.getAttribute('data-produto'));
     var qtdEl = $('#qtd'), totalEl = $('#total-produto');
-    var caixas = 1, apres = p.apresentacoes[0].qtd;
+    var caixas = 1, apres = parseInt(area.getAttribute('data-apres'), 10) || p.apresentacoes[0].qtd;
     var bMenos = $('[data-qtd="menos"]'), bMais = $('[data-qtd="mais"]');
 
-    function precoAtual() { return p.apresentacoes.filter(function (a) { return a.qtd === apres; })[0].preco; }
+    function precoAtual() { return apresDe(p, apres).preco; }
     function atualizar(avisar) {
       qtdEl.textContent = String(caixas);
       totalEl.textContent = brl(precoAtual() * caixas);
       bMenos.setAttribute('aria-disabled', String(caixas === 1));
       bMais.setAttribute('aria-disabled', String(caixas === MAX_CAIXAS));
-      if (avisar) anunciar(plural(caixas, 'caixa', 'caixas') + ' de ' + apres + ' comprimidos. Total: ' + brl(precoAtual() * caixas) + '.');
+      if (avisar) anunciar(unidades(p, caixas) + ' de ' + apresDe(p, apres).rotulo + '. Total: ' + brl(precoAtual() * caixas) + '.');
     }
-    iniciarRadiogroup($('#grupo-caixa'), function (v, r, avisar) { apres = parseInt(v, 10); atualizar(avisar); });
+    var grupo = $('#grupo-caixa');
+    if (grupo) iniciarRadiogroup(grupo, function (v, r, avisar) { apres = parseInt(v, 10); atualizar(avisar); });
     bMenos.addEventListener('click', function () {
-      if (caixas === 1) { anunciar('O mínimo é 1 caixa.'); return; }
+      if (caixas === 1) { anunciar('O mínimo é 1 ' + p.unidade[0] + '.'); return; }
       caixas--; atualizar(true);
     });
     bMais.addEventListener('click', function () {
-      if (caixas === MAX_CAIXAS) { anunciar('O máximo por pedido é ' + MAX_CAIXAS + ' caixas.'); return; }
+      if (caixas === MAX_CAIXAS) { anunciar('O máximo por pedido é ' + MAX_CAIXAS + ' ' + p.unidade[1] + '.'); return; }
       caixas++; atualizar(true);
     });
     $('#adicionar').addEventListener('click', function () {
@@ -544,8 +671,8 @@
       salvarCarrinho(c);
       var n = totalCaixas(c);
       var caixa = $('#confirmacao-adicao');
-      $('#texto-adicao').textContent = 'Você colocou ' + plural(caixas, 'caixa', 'caixas') + ' de ' + p.nome + ' ' + p.dose +
-        ' (' + apres + ' comprimidos) no carrinho. Agora o carrinho tem ' + plural(n, 'item', 'itens') + '.';
+      $('#texto-adicao').textContent = 'Você colocou ' + unidades(p, caixas) + ' de ' + nomeProduto(p) +
+        ' (' + apresDe(p, apres).rotulo + ') no carrinho. Agora o carrinho tem ' + plural(n, 'item', 'itens') + '.';
       caixa.hidden = false;
       anunciar('Adicionado ao carrinho. O carrinho tem ' + plural(n, 'item', 'itens') + '.');
     });
@@ -566,13 +693,13 @@
         var p = produtoPorId(i.id), nome = nomeItem(i);
         return '<li class="item-carrinho">' +
           '<img src="img/' + p.imagem + '" alt="' + esc(p.alt) + '" width="480" height="360">' +
-          '<div><h2>' + esc(p.nome + ' ' + p.dose) + '</h2><p>Caixa com ' + i.apres + ' comprimidos · ' + brl(precoDe(i)) + ' cada</p>' +
-          '<div class="item-acoes"><span class="rotulo sr-only" id="rq-' + idx + '">Quantidade de caixas de ' + esc(nome) + '</span>' +
+          '<div><h2>' + esc(nomeProduto(p)) + '</h2><p>' + esc(apresDe(p, i.apres).desc) + ' · ' + brl(precoDe(i)) + ' cada</p>' +
+          '<div class="item-acoes"><span class="rotulo sr-only" id="rq-' + idx + '">Quantidade de ' + p.unidade[1] + ' de ' + esc(nome) + '</span>' +
           '<div class="quantidade" role="group" aria-labelledby="rq-' + idx + '">' +
-          '<button type="button" data-acao-item="menos" data-idx="' + idx + '" aria-label="Uma caixa a menos de ' + esc(nome) + '" aria-disabled="' + (i.caixas === 1) + '">−</button>' +
+          '<button type="button" data-acao-item="menos" data-idx="' + idx + '" aria-label="' + umaUnidade(p) + ' a menos de ' + esc(nome) + '" aria-disabled="' + (i.caixas === 1) + '">−</button>' +
           '<span class="qtd-valor" aria-hidden="true">' + i.caixas + '</span>' +
-          '<button type="button" data-acao-item="mais" data-idx="' + idx + '" aria-label="Uma caixa a mais de ' + esc(nome) + '" aria-disabled="' + (i.caixas === MAX_CAIXAS) + '">+</button></div>' +
-          '<span class="sr-only">' + plural(i.caixas, 'caixa', 'caixas') + '</span>' +
+          '<button type="button" data-acao-item="mais" data-idx="' + idx + '" aria-label="' + umaUnidade(p) + ' a mais de ' + esc(nome) + '" aria-disabled="' + (i.caixas === MAX_CAIXAS) + '">+</button></div>' +
+          '<span class="sr-only">' + unidades(p, i.caixas) + '</span>' +
           '<button type="button" class="botao-texto" data-acao-item="remover" data-idx="' + idx + '" aria-label="Remover ' + esc(nome) + '">Remover</button></div></div>' +
           '<p class="item-preco">' + brl(precoDe(i) * i.caixas) + '</p></li>';
       }).join('');
@@ -582,13 +709,13 @@
     lista.addEventListener('click', function (e) {
       var b = e.target.closest('[data-acao-item]');
       if (!b) return;
-      var c = lerCarrinho(), idx = parseInt(b.getAttribute('data-idx'), 10), item = c[idx];
+      var c = lerCarrinho(), idx = parseInt(b.getAttribute('data-idx'), 10), item = c[idx], pi = produtoPorId(item.id);
       var acao = b.getAttribute('data-acao-item');
       if (acao === 'menos') {
-        if (item.caixas === 1) { anunciar('O mínimo é 1 caixa. Para tirar do carrinho, use o botão Remover.'); return; }
+        if (item.caixas === 1) { anunciar('O mínimo é 1 ' + pi.unidade[0] + '. Para tirar do carrinho, use o botão Remover.'); return; }
         item.caixas--;
       } else if (acao === 'mais') {
-        if (item.caixas === MAX_CAIXAS) { anunciar('O máximo por pedido é ' + MAX_CAIXAS + ' caixas.'); return; }
+        if (item.caixas === MAX_CAIXAS) { anunciar('O máximo por pedido é ' + MAX_CAIXAS + ' ' + pi.unidade[1] + '.'); return; }
         item.caixas++;
       } else if (acao === 'remover') {
         desfazer = { item: item, idx: idx };
@@ -606,7 +733,7 @@
       render();
       var mesmo = $('[data-acao-item="' + acao + '"][data-idx="' + idx + '"]');
       if (mesmo) mesmo.focus();
-      anunciar(plural(item.caixas, 'caixa', 'caixas') + ' de ' + nomeItem(item) + '. Total do pedido: ' + brl(subtotal(c) + DADOS.frete) + '.');
+      anunciar(unidades(pi, item.caixas) + ' de ' + nomeItem(item) + '. Total do pedido: ' + brl(subtotal(c) + DADOS.frete) + '.');
     });
     status.addEventListener('click', function (e) {
       if (e.target.id !== 'desfazer' || !desfazer) return;
@@ -627,6 +754,19 @@
   paginas.receita = function () {
     if (!exigirItens()) return;
     preencherResumoLateral();
+    var carrinho = lerCarrinho();
+    // Sem item que exija receita, a etapa só avisa e oferece seguir (as 5 etapas continuam iguais)
+    if (!precisaReceita(carrinho)) {
+      $('#receita-necessaria').hidden = true;
+      $('#receita-dispensada').hidden = false;
+      return;
+    }
+    var nomes = [];
+    carrinho.forEach(function (i) {
+      var p = produtoPorId(i.id);
+      if (p.receita && nomes.indexOf(nomeProduto(p)) < 0) nomes.push(nomeProduto(p));
+    });
+    $('#itens-receita').innerHTML = nomes.map(function (n) { return '<li>' + esc(n) + '</li>'; }).join('');
     var pedido = guardar.ler('pedido', {});
     var input = $('#arquivo-receita'), escolhido = $('#arquivo-escolhido'), form = $('#form-receita');
     var TIPOS = ['image/jpeg', 'image/png', 'application/pdf'];
@@ -878,7 +1018,8 @@
     var pedido = guardar.ler('pedido', {});
     var c = lerCarrinho();
     var faltando = [];
-    if (!pedido.receita) faltando.push('<a href="receita.html">Etapa 2: enviar a receita</a>');
+    var exigeReceita = precisaReceita(c);
+    if (exigeReceita && !pedido.receita) faltando.push('<a href="receita.html">Etapa 2: enviar a receita</a>');
     if (!pedido.entrega) faltando.push('<a href="entrega.html">Etapa 3: dados e endereço de entrega</a>');
     if (!pedido.pagamento) faltando.push('<a href="pagamento.html">Etapa 4: forma de pagamento</a>');
     var aviso = $('#falta-etapa');
@@ -893,9 +1034,14 @@
     var sub = subtotal(c);
     $('#rev-itens').innerHTML = '<ul class="mini-itens">' + c.map(function (i) {
       return '<li>' + i.caixas + ' × ' + esc(nomeItem(i)) + ' — ' + brl(precoDe(i) * i.caixas) + '</li>';
-    }).join('') + '</ul><dl class="linhas-valor"><dt>Remédios</dt><dd>' + brl(sub) + '</dd><dt>Entrega (valor fixo)</dt><dd>' +
+    }).join('') + '</ul><dl class="linhas-valor"><dt>Produtos</dt><dd>' + brl(sub) + '</dd><dt>Entrega (valor fixo)</dt><dd>' +
       brl(DADOS.frete) + '</dd><dt class="total">Total a pagar</dt><dd class="total">' + brl(sub + DADOS.frete) + '</dd></dl>';
-    $('#rev-receita').innerHTML = '<p>' + esc(pedido.receita.nome) + ' (' + esc(pedido.receita.tamanho) + ')</p>';
+    if (exigeReceita) {
+      $('#rev-receita').innerHTML = '<p>' + esc(pedido.receita.nome) + ' (' + esc(pedido.receita.tamanho) + ')</p>';
+    } else {
+      $('#rev-receita').innerHTML = '<p>Não é necessária: nenhum item do pedido precisa de receita.</p>';
+      $('#alterar-receita').hidden = true;
+    }
     $('#rev-entrega').innerHTML = '<dl class="dados-revisao">' +
       '<dt>Quem recebe</dt><dd>' + esc(en.nome) + '</dd>' +
       '<dt>CPF</dt><dd>' + esc(cpfParcial(en.cpf)) + '</dd>' +
@@ -907,7 +1053,7 @@
     $('#confirmar').addEventListener('click', function () {
       var numero = 'DSC-' + String(Date.now()).slice(-6);
       guardar.salvar('ultimoPedido', {
-        numero: numero, itens: c, total: sub + DADOS.frete, entrega: en, pagamento: pg
+        numero: numero, itens: c, total: sub + DADOS.frete, entrega: en, pagamento: pg, receita: exigeReceita
       });
       guardar.salvar('carrinho', []);
       guardar.apagar('pedido');
@@ -922,6 +1068,7 @@
     $('#numero-pedido').textContent = ped.numero;
     $('#quando-entrega').textContent = ped.entrega.janela.dia + ', ' + ped.entrega.janela.faixa.toLowerCase();
     $('#celular-aviso').textContent = ped.entrega.celular;
+    if (ped.receita === false) $('#texto-conferencia').textContent = 'conferimos o seu pedido';
     $('#total-final').textContent = brl(ped.total);
     $('#forma-final').textContent = FORMAS[ped.pagamento.forma] + (ped.pagamento.troco ? ' (troco para ' + ped.pagamento.troco + ')' : '');
     if (ped.pagamento.forma === 'pix') {
