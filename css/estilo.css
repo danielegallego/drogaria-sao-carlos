@@ -162,7 +162,6 @@ strong { font-weight: 700; }
 .linha-senha input { flex: 1 1 14rem; max-width: 24rem; min-width: 0; }
 #mostrar-senha[aria-pressed="true"] { background: var(--primaria-clara); border-width: 3px; }
 .marca-nome { font-size: 1.35rem; font-weight: 700; line-height: 1.1; display: block; }
-.marca-slogan { font-size: .85rem; color: var(--texto-2); display: block; }
 
 .busca { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem; justify-self: end; width: min(100%, 34rem); }
 .busca label { flex-basis: 100%; font-weight: 700; margin-bottom: -.2rem; }
